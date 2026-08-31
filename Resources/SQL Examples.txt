@@ -1,0 +1,110 @@
+CREATE TABLE company2
+(
+    company_no 	INT 		NOT NULL,
+    company_name 	VARCHAR(20) 	NOT NULL,
+    tel 		VARCHAR(15) 	NULL,
+    county 	VARCHAR(15) 	NULL,
+    post_code 	CHAR(8) 		NULL,
+    PRIMARY KEY 	(company_no)
+);
+
+-------------------------------------------------------------------------
+INSERT INTO company2
+    (company_no,company_name,tel,county,post_code)
+    VALUES (1000,'Happy Heaters PLC',
+            '(01306)345672','London','SE3 89L');
+INSERT INTO company2
+    (company_no,company_name,tel,county,post_code)  
+    VALUES (2000,'Icicle Igloos Inc',
+            '0181-987-1265','London','N1 4LH');
+-------------------------------------------------------------------------
+DROP TABLE company2
+-------------------------------------------------------------------------
+SELECT * FROM company;
+SELECT * FROM contact;
+SELECT * FROM dept;
+SELECT * FROM salesperson;
+SELECT * FROM sale;
+-------------------------------------------------------------------------
+SELECT
+    company_no,
+    company_name,
+    county
+FROM company;
+-------------------------------------------------------------------------
+SELECT	
+    last_name,
+    sales_target,
+    sales_target * 1.2 AS ‘New Sales Target’
+FROM salesperson;
+-------------------------------------------------------------------------
+SELECT
+    emp_no,
+    salary,
+    sales_target,
+    salary + (sales_target * 0.03) AS ‘Total Pay’
+FROM salesperson;
+-------------------------------------------------------------------------
+SELECT DISTINCT
+    dept_no
+FROM salesperson;
+-------------------------------------------------------------------------
+SELECT *
+FROM contact
+ORDER BY company_no ASC,contact_code ASC;
+-------------------------------------------------------------------------
+SELECT *
+FROM sale
+WHERE order_value > 5
+ORDER BY order_no;
+-------------------------------------------------------------------------
+SELECT *
+FROM salesperson
+WHERE sales_target >= 7 AND sales_target <= 12;
+-------------------------------------------------------------------------
+SELECT *
+FROM salesperson
+WHERE sales_target BETWEEN 7 AND 12;
+-------------------------------------------------------------------------
+SELECT *
+FROM salesperson
+WHERE first_name IN (‘Ferne’,‘Gertie’,‘Hattie’);
+-------------------------------------------------------------------------
+SELECT *
+FROM salesperson
+WHERE first_name LIKE ‘F%’;
+-------------------------------------------------------------------------
+SELECT *
+FROM salesperson
+WHERE county = ‘Hampshire’
+OR dept_no = 3
+AND first_name = ‘Karena’;
+-------------------------------------------------------------------------
+SELECT *
+FROM salesperson
+WHERE notes IS NULL; 
+-------------------------------------------------------------------------
+DELETE FROM new_dept
+WHERE dept_no = 6;
+-------------------------------------------------------------------------
+UPDATE new_dept
+SET sales_target = 65
+WHERE dept_no = 6;
+
+
+#------------- Using MySql -------------------------------------------------------
+# pip install mysql-connector-python
+
+import mysql.connector
+mydb = mysql.connector.connect(
+	   host="localhost", user="root", password="Pa$$w0rd",  database="qastore")
+cur = mydb.cursor()
+
+cur.execute('SELECT * FROM company')
+result = cur.fetchall() 
+mydb.close()
+
+for row in result:        
+	print(row)
+-------------------------------------------------------------------------
+

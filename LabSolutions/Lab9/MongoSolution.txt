@@ -1,0 +1,143 @@
+>use mongo_practice
+
+>show dbs
+
+>db.dropDatabase()
+
+>use mongo_practice
+
+>show dbs
+
+>db.createCollection("collectionpractice")
+
+>show collections
+
+>db.collectionpractice.renameCollection("collection_practice")
+
+>db.collection_practice.drop()
+
+
+
+
+
+The person object
+
+{
+	"firstname" : "",
+	"surname"  : "",
+	"age": 12,
+	"height" : 1.87,
+	"Hobbies" : [
+		"",
+		"",
+		""
+]
+}
+
+
+>use document_practice
+
+> db.createCollection('people')
+> show collections
+
+>db.people.insertMany([
+{
+	"firstname" : "Ben",
+	"surname"  : "",
+	"age": 31,
+	"height" : 1.87,
+	"Hobbies" : [
+		"",
+		"",
+		""
+	]
+},
+{
+	"firstname" : "Sally",
+	"surname"  : "",
+	"age": 12,
+	"height" : 1.87,
+	"Hobbies" : [
+		"air guitar",
+		"",
+		""
+]
+},
+{
+	"firstname" : "",
+	"surname"  : "",
+	"age": 12,
+	"height" : 1.87,
+	"Hobbies" : [
+		"",
+		"",
+		""
+]
+},
+{
+	"firstname" : "",
+	"surname"  : "",
+	"age": 12,
+	"height" : 1.87,
+	"Hobbies" : [
+		"",
+		"",
+		""
+]
+}
+])
+
+
+>db.people.find()
+
+>db.people.updateOne({
+	"firstname" : "Ben"
+},{
+	"$push" : {"Hobbies" : "playing roulette"}
+})
+
+
+>db.people.updateOne({
+	"firstname" : "Sally"
+},{
+	"$pull" : {"Hobbies" : {"$nin": ["air guitar"]}}
+})
+
+
+>db.people.find({ 
+"age" : { "$lt" : 30}
+},
+{
+	"_id": false,
+	"firstname": true,
+	"surname": true
+})
+
+>db.people.updateMany({
+"age" : { "$gt" : 30}
+},
+{
+	"$set": {"glasses" : "yes"}
+})
+
+
+>db.people.deleteMany(
+{
+	"glasses" :{$exists:false}
+}
+)
+
+>db.people.find()
+
+>db.people.updateOne({
+	"firstname" : "Ben"
+},{
+	"pet" : {
+	"name" : "Shep",
+	"age" : 3,
+	"species" : "Collie",
+}
+})
+
+>db.people.find()
+

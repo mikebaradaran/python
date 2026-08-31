@@ -1,0 +1,34 @@
+use qadb
+show dbs
+db.customers.insertOne({name:"Mike", age:102})
+db.customers.find()
+db.customers.updateOne({name:"Mike"}, {$set: {age:68}})
+
+db.customers.insert_many(
+    [{ "name": "Alice", "age": 30 },
+    { "name": "Bob", "age": 25 },
+    { "name": "Charlie", "age": 35 },
+    { "name": "David", "age": 40 }
+])
+
+db.collection.find().limit(5).sort("name", 1)  # 1 for ascending order, -1 for descending
+db.customers.deleteOne({ name: "Bob" });
+
+from pymongo import MongoClient
+
+# Connect to MongoDB (replace the URI with your own if it's not local)
+client = MongoClient('mongodb://localhost:27017/')
+
+# Select the database and collection
+db = client['qadb']  # Replace 'mydatabase' with your database name
+collection = db['customers']  # Replace 'mycollection' with your collection name
+
+# Read all documents from the collection
+documents = collection.find()
+
+# Loop through the documents and print them
+for document in documents:
+    print(document)
+
+
+pip install pymongo

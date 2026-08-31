@@ -1,0 +1,191 @@
+https://regexr.com/
+
+The fat cat ran down the street.
+It was searching for a mouse to eat.
+
+/cat/g
+/e+/g		match one or more e's
+/ea?/g		One 'e' and optional 'a' after
+/re*/g		'r' followed by zero or more e's (+ is one or more)
+/e*t/g		zero or more e followed by t
+/.t/g		any single character followed by a 't'
+/\./g		and '.' character
+/\w/g		match any word
+/\s/g		any white space
+/\w{4}/g	any word with 4 chars or more
+/[fc]at/g	matches fat, cat
+/[a-z]at/gi	matches fat, cat, eat
+/[A-Za-z]at/g	matches fat, cat, eat
+/[0-9]/g	matches any number
+
+Grouping
+/(re){2,3}/g	matches The and the
+/(t|T)he/g	matches The and the
+/(t|e|r)/g		matches any word with 't' or 'e' or 'r' chars
+/(t|e|r){2,3}/g	matches any word with 2 or 3 't' or 'e' or 'r' chars
+/(t|e|r){2,3}\./g	matches any word with 2 or 3 't' or 'e' or 'r' chars, followed by a '.'
+/(re){2,3}/g	matches rere word!
+
+/^t/gi		find T or t at the start of text
+/^t/gim		find T or t at the start of text and every line
+/\.$/gm		find a dot at the end of each line
+/\d{9}/g		9 digits in a row
+
+/\d{3}[\s-]?\d{4}[\s-]?\d{4}/g		matches 1234567890, 123-4567-8980 or 123 4567 8980 
+Take numbers (matches out)
+/(\d{3})[\s-]?(\d{4})[\s-]?(\d{4})/g	matches 123, 4567, 8980 as $1, $2, $3 group
+#------------------------------------------------------------------------
+#!/usr/bin/env python
+# coding: utf-8
+
+# In[10]:
+
+
+import re
+
+text = "The rain in Spain stays mainly in the plain and rains in Salsbury."
+
+# Find all words that start with 'S'
+matches = re.findall(r'\bS\w+', text)  # [S,s]
+print(matches) 
+
+
+# In[11]:
+
+
+import re
+
+text = "The quick brown fox jumps over the lazy dog. another fox here!"
+
+# Search for the word 'fox'
+match = re.search(r'\bfox\b', text)
+if match:
+    print(f"Found '{match.group()}' at position {match.start()} to {match.end()}")
+else:
+    print("No match found.")
+
+
+# In[12]:
+
+
+import re
+
+text = "I have 210 apples, 15 oranges, and 10 bananas."
+
+# Replace digits with the word 'number'
+new_text = re.sub(r'\d+', 'some', text)
+print(new_text)  # Output: I have number apples, number oranges, and number bananas.
+
+
+# In[14]:
+
+
+import re
+
+text = "Hello, world!"
+
+# Check if the string starts with 'Hello' and ends with 'world!'
+if re.match(r'^Hello.*world!$', text):
+    print("The string starts with Hello and ends with 'world!'")
+    
+if re.match(r'^Hello', text):
+    print("The string starts with 'Hello'")
+else:
+    print("The string does not match")
+
+
+# In[15]:
+
+
+import re
+
+text = "John's number is 555-1234, and Mary's number is 555-5678."
+
+# Extract names and phone numbers using groups
+matches = re.findall(r"(\w+)'s number is (\d{3}-\d{4})", text)
+print(matches)
+for match in matches:
+    name, number = match
+    print(f"Name: {name}, Phone: {number}")
+
+
+# In[17]:
+
+
+import re
+
+# Example UK car plate
+car_plate = "LY-66 BFF"
+
+# Regex pattern to extract the two-digit year code
+pattern = r'^([A-Z]{2})[-,\b](\d{2}) ([A-Z]{3})$'
+
+# Using re.match to extract the year
+match = re.match(pattern, car_plate)
+if match:
+    print(match.group(1))    
+    print(match.group(2))   
+    print(match.group(3))
+
+
+# In[20]:
+
+
+import re
+
+pattern = r"(\d{3}) (\d{3})[-|x|\s]?(\d{4})"
+text = "Phone: 123 456-7890"
+
+match = re.search(pattern, text)
+if match:
+    area_code = match.group(1)
+    phone_number1 = match.group(2)
+    phone_number2 = match.group(3)
+    print("Area Code:", area_code)
+    print("Phone Number1:", phone_number1)
+    print("Phone Number2:", phone_number2)
+
+=====================================================
+
+
+def isWarm(city):
+    return weather[city] >= 15 
+
+weather = {'Glasgow': 11,
+            'London': 21,
+            'Edinburgh': 15,
+            'Manchester': 18,
+            'Thurso': 9
+            }
+
+warm_cities = {}
+
+for city in weather:
+    if isWarm(city):
+        warm_cities[city] = weather[city]
+
+print(warm_cities)
+================================================
+warm_cities = {}
+print(filter(isWarm, weather))
+
+warm_cities = list(filter(isWarm, weather))
+print(f"3.Warm Cities = {warm_cities}")
+
+================================================
+warm_cities = [ city for city in weather if weather[city] >= 15 ]
+print(warm_cities)
+================================================
+warm_cities = [ city.upper() for city in weather if weather[city] >= 15 ]
+print(warm_cities)
+================================================
+warm_cities = { city: weather[city] for city in weather if weather[city] >= 15 }
+print(f"5.2.Warm Cities = {warm_cities}")
+
+
+
+
+
+
+
+
