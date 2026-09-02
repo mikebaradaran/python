@@ -1,0 +1,55 @@
+RegEx examples 
+\b — Word Boundary
+\b matches the edge of a word — the position between a word character and a space, punctuation, start/end of string. 
+It does not match a letter — it matches a position.
+	\bcat\b Matches “cat” only as a whole word.
+	cat Also matches inside “concatenate”.
+Think of \b as “cursor is at the start or end of a word”.
+
+. — Dot Wildcard
+. matches any single character except newline.
+	c.t Matches cat, cot, cut.
+
+[] — Character Class
+A character class matches one character from a set.
+	[aeiou] → any vowel
+	b[aeiou]t → bat, bet, bit, bot, but
+	[^0-9] → any character except a digit (^ inside brackets means negation)
+
+\d — Digit
+Matches any digit 0–9.
+	\d{3} → three digits
+	\d{3}-\d{4} → phone number pattern
+
+{n} — Quantifier
+Specifies exactly n repetitions.
+	\d{4} → four digits
+	a{2} → “aa”
+      Other forms:
+	{n,} → n or more
+	{n,m} → between n and m
+
+? — Optional
+Makes the previous character or group optional (0 or 1 times).
+	colou?r Matches both color and colour.
+
+^ — Start Anchor
+Matches the start of the string or line.
+	^Hello Matches only if the line begins with “Hello”.
+
+$ — End Anchor
+Matches the end of the string or line.
+	world$ Matches only if the line ends with “world”.
+
+( ) — Group
+Groups characters together so quantifiers or alternation apply to the whole group.
+	(cat|dog|bird) Matches any of the three words.
+
+| — Alternation (OR)
+Means “match either the left or the right side”.
+	cat|dog Matches either “cat” or “dog”.
+
+\w — Word Character
+Matches letters, digits, and underscore.
+	^[A-Za-z]\w*$ Username must start with a letter, then any word characters.
+
