@@ -1,3 +1,5 @@
+https://regexr.com/
+
 RegEx examples 
 \b — Word Boundary
 \b matches the edge of a word — the position between a word character and a space, punctuation, start/end of string. 
@@ -52,4 +54,89 @@ Means “match either the left or the right side”.
 \w — Word Character
 Matches letters, digits, and underscore.
 	^[A-Za-z]\w*$ Username must start with a letter, then any word characters.
+=======================================================================================
+import re
+
+text = "The rain in Spain stays mainly in the plain and rains in Salsbury."
+
+# Find all words that start with 'S'
+matches = re.findall(r'\bS\w+', text)  # [S,s]
+print(matches) 
+------------------------------
+import re
+
+text = "The quick brown fox jumps over the lazy dog. another fox here!"
+
+# Search for the word 'fox'
+match = re.search(r'\bfox\b', text)
+if match:
+    print(f"Found '{match.group()}' at position {match.start()} to {match.end()}")
+else:
+    print("No match found.")
+
+------------------------------
+import re
+
+text = "I have 21 apples, 15 oranges, and 100 bananas."
+
+# Replace digits with the word 'number'
+new_text = re.sub(r'\d+', 'some', text)
+new_text = re.sub(r'\d{3,}', 'many', text)
+print(new_text)  # Output: I have number apples, number oranges, and number bananas.
+------------------------------
+import re
+
+text = "Hello, world!"
+
+# Check if the string starts with 'Hello' and ends with 'world!'
+if re.match(r'^Hello.*world!$', text):
+    print("The string starts with Hello and ends with 'world!'")
+    
+if re.match(r'^Hello', text):
+    print("The string starts with 'Hello'")
+else:
+    print("The string does not match")
+------------------------------
+import re
+
+text = "John's number is 555-1234, and Mary's number is 555-5678 , and Mike's number is 234-8888."
+
+# Extract names and phone numbers using groups
+matches = re.findall(r"(\w+)'s number is (\d{3}-\d{4})", text)
+print(matches)
+for match in matches:
+    name, number = match
+    print(f"Name: {name}, Phone: {number}")
+------------------------------
+import re
+
+# Example UK car plate
+car_plate = "JY66 BAF"
+
+# Regex pattern to extract the two-digit year code
+pattern = r'^([A-Z]{2})(\d{2}) ([A-Z]{3})$'
+
+# Using re.match to extract the year
+match = re.match(pattern, car_plate)
+if match:
+    print(match.group(1))    
+    print(match.group(2))   
+    print(match.group(3))
+------------------------------
+
+import re
+
+pattern = r"(\d{3})-?(\d{3})[-|_|\s]?(\d{4})"
+text = "Phone: 123-4567891"
+
+match = re.search(pattern, text)
+if match:
+    area_code = match.group(1)
+    phone_number1 = match.group(2)
+    phone_number2 = match.group(3)
+    print("Area Code:", area_code)
+    print("Phone Number1:", phone_number1)
+    print("Phone Number2:", phone_number2)
+
+
 
